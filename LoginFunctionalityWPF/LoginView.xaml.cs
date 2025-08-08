@@ -24,5 +24,25 @@ namespace LoginFunctionalityWPF
         {
             InitializeComponent();
         }
+        public void OnLoginBtnClicked(object sender, RoutedEventArgs e)
+        {
+            string PasswordEntered = PasswordBox.Password;
+            string? envPw = Environment.GetEnvironmentVariable("InvoiceManagement");
+            if (envPw != null)
+            {
+                if (PasswordEntered == envPw)
+                {
+                    MessageBox.Show("Login Successfully");
+                }
+                else
+                {
+                    MessageBox.Show("Wrong password");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Environment Variable isn't found");
+            }
+        }
     }
 }
