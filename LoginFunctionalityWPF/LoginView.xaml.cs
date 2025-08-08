@@ -44,5 +44,10 @@ namespace LoginFunctionalityWPF
                 MessageBox.Show("Environment Variable isn't found");
             }
         }
+
+        public void OnPasswordChanged(object sender, EventArgs e)
+        {
+            LoginBtn.IsEnabled = !string.IsNullOrEmpty(PasswordBox.Password);
+        }
     }
 }
